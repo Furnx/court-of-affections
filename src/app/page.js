@@ -1030,6 +1030,7 @@ function Petition() {
   const [story, setStory] = useState("");
   const [name, setName] = useState("");
   const [look, setLook] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
     setIsSubmitting(true);

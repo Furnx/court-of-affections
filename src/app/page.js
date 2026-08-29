@@ -1031,6 +1031,27 @@ function Petition() {
   const [name, setName] = useState("");
   const [look, setLook] = useState("");
 
+  const handleSubmit = async () => {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/petitions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, look, story }),
+      });
+
+      if (response.ok) {
+        setSent(true);
+      } else {
+        alert("The Registry rejected your filing. Please try again.");
+      }
+    } catch (error) {
+      alert("A localized routing error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="col-petition">
       <h3 className="col-h3 col-h3-center">File Your Petition</h3>

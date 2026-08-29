@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useEffect, useRef } from "react";
 
 /* THE COURT OF AFFECTIONS — Judge Lee Que presiding

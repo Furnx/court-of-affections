@@ -1092,15 +1092,11 @@ function Petition() {
           </label>
           <button
             className="col-btn"
-            onClick={() => setSent(true)}
-            disabled={!story.trim()}
+            onClick={handleSubmit}
+            disabled={!story.trim() || isSubmitting}
           >
-            Lodge with the registrar
+            {isSubmitting ? "Lodging..." : "Lodge with the registrar"}
           </button>
-          <p className="col-fineprint">
-            The registry is not yet open. Your petition stays on this device for now.
-            Follow Lee Que for the opening of court season.
-          </p>
         </div>
       ) : (
         <div className="col-received">

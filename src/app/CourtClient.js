@@ -622,9 +622,9 @@ function Rules() {
   );
 }
 
-function Home({ onNav }) {
-  const pending = CASES.filter((c) => !c.judgment).length;
-  const decided = CASES.filter((c) => c.judgment).length;
+function Home({ onNav, cases }) {
+  const pending = cases.filter((c) => !c.judgment).length;
+  const decided = cases.filter((c) => c.judgment).length;
   return (
     <section className="col-page col-home">
       <p className="col-body col-center">
@@ -752,8 +752,8 @@ function BookOfAuthorities({ onBack }) {
   );
 }
 
-function Registry({ onOpenCase, onOpenBook }) {
-  const decided = CASES.filter((c) => c.judgment);
+function Registry({ onOpenCase, onOpenBook, cases }) {
+  const decided = cases.filter((c) => c.judgment);
   return (
     <section className="col-page">
       <h2 className="col-h3">The Registry · Certified Documents</h2>
@@ -798,12 +798,12 @@ const NAV = [
   { key: "rules", label: "📖 Rules of the Court" },
 ];
 
-export default function CourtOfAffections() {
+export default function CourtOfAffections({ cases }) {
   const [page, setPage] = useState("home");
   const [openCase, setOpenCase] = useState(null);
   const [docMode, setDocMode] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
-  const current = CASES.find((c) => c.id === openCase);
+  const current = cases.find((c) => c.id === openCase);
 
   const go = (p) => { setOpenCase(null); setDocMode(false); setBookOpen(false); setPage(p); };
   const openFromRegistry = (id) => { setDocMode(true); setOpenCase(id); };
@@ -837,7 +837,7 @@ export default function CourtOfAffections() {
         ) : bookOpen ? (
           <BookOfAuthorities onBack={() => setBookOpen(false)} />
         ) : page === "home" ? (
-          <Home onNav={go} />
+          <Home onNav={go} cases={cases} />
         ) : page === "about" ? (
           <About />
         ) : page === "preamble" ? (
@@ -845,17 +845,17 @@ export default function CourtOfAffections() {
         ) : page === "petition" ? (
           <Petition />
         ) : page === "registry" ? (
-          <Registry onOpenCase={openFromRegistry} onOpenBook={() => setBookOpen(true)} />
+          <Registry onOpenCase={openFromRegistry} onOpenBook={() => setBookOpen(true)} cases={cases} />
         ) : page === "roll" ? (
           <Docket
-            cases={CASES.filter((c) => !c.judgment)}
+            cases={cases.filter((c) => !c.judgment)}
             title="The Court Roll · Winter Session 2026"
             empty="The roll is clear. The Court is between heartbreaks."
             onOpen={setOpenCase}
           />
         ) : page === "reported" ? (
           <Docket
-            cases={CASES.filter((c) => c.judgment)}
+            cases={cases.filter((c) => c.judgment)}
             title="Reported Decisions of the Court of Affections"
             empty="No judgments have been reported yet. The Court is considering, and the Court will not be rushed."
             onOpen={setOpenCase}

@@ -1525,7 +1525,6 @@ export default function CourtOfAffections() {
 
   return (
     <div className="col-root">
-      <style>{css}</style>
 
       <div className="col-sheet">
         <header className="col-masthead">

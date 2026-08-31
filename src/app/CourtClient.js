@@ -865,8 +865,12 @@ export default function CourtOfAffections({ cases }) {
         )}
 
         <footer className="col-footer">
-          <p>A Lee Que production · All rulings final · No correspondence will be entered into with defendants</p>
-        </footer>
+  <p>
+    <a href="/admin" style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>
+      A Lee Que production
+    </a> · All rulings final · No correspondence will be entered into with defendants
+  </p>
+</footer>
       </div>
     </div>
   );
